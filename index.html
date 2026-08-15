@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ринат и Акгуль ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:#29272a;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+#book{position:relative;width:min(92vw,700px);height:min(88vh,900px);display:flex;align-items:center;justify-content:center}
+img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 12px 35px #0009}
+.zone{position:absolute;top:0;bottom:0;width:42%;z-index:2}
+.left{left:0}.right{right:0}
+.controls{position:fixed;bottom:20px;display:flex;gap:16px;align-items:center}
+button{width:52px;height:52px;border:0;border-radius:50%;font-size:30px;background:#fff;color:#333}
+#num{background:#fff;color:#555;border-radius:20px;padding:10px 16px;font:700 13px Arial}
+</style>
+</head>
+<body>
+<div id="book">
+<img id="page" src="IMG_6126.png" alt="Обложка">
+<div class="zone left" onclick="go(-1)"></div>
+<div class="zone right" onclick="go(1)"></div>
+</div>
+<div class="controls">
+<button onclick="go(-1)">‹</button><span id="num">1 / 8</span><button onclick="go(1)">›</button>
+</div>
+<script>
+const pages=["IMG_6126.png","IMG_6127.png","IMG_6128.png","IMG_6129.png","IMG_6130.png","IMG_6131.png","IMG_6132.png","IMG_6133.png"];
+let p=0;
+function go(d){p=Math.max(0,Math.min(pages.length-1,p+d));document.getElementById("page").src=pages[p];document.getElementById("num").textContent=(p+1)+" / "+pages.length}
+let sx=0;
+document.getElementById("book").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+document.getElementById("book").addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35)go(dx<0?1:-1)},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+</script>
+</body>
+</html>
